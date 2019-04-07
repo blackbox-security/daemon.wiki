@@ -11,21 +11,20 @@ import zmq
 
 context = zmq.Context()
 socket = context.socket(zmq.REQ)
-socket.connect('tcp://127.0.0.1:5555')
+socket.connect('tcp://127.0.0.1:36000')
 
 # This command returns data of all gpio connected sensors
 socket.send_json({
     'action': 'sensor.list',
     'payload': {
         'connection_types': ['gpio']
-    }})
+}})
 
 print(socket.recv())
 ~~~
 
 ## Communication format
-The format chosen for communication is JSON. All communication will be in JSON format for ease of serialization and 
-understanding.
+The format chosen for communication is JSON. All communication will be in JSON format for ease of serialization and understanding.
 
 ### Request structure
 The request structure looks like this
